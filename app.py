@@ -39,11 +39,15 @@ def chat(message: str, history: list) -> str:
         return f"API error: {e}"
 
 
-gr.ChatInterface(
+demo = gr.ChatInterface(
     chat,
+    type="messages",
     title=TITLE,
     description=(
         "Gradio demo for IRA V1 (Prakrut Systems). Inference runs on your "
         "FastAPI + Ollama host—not inside this Space."
     ),
-).launch()
+)
+
+if __name__ == "__main__":
+    demo.launch()
